@@ -4,6 +4,7 @@
     <h2>Report an Item</h2>
     
     <form method="POST" action="" enctype="multipart/form-data">
+        {% csrf_token %}
         
         <p>
             <strong>Status:</strong><br>
