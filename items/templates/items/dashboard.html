@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Recent Activity</h2>
+
+<div>
+    <strong>Filter:</strong>
+    <a href="{% url 'dashboard' %}">All</a> |
+    <a href="{% url 'dashboard' %}?status=lost">Lost Items</a> |
+    <a href="{% url 'dashboard' %}?status=found">Found Items</a>
+</div>
+
+<br>
+
+{% for post in posts %}
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+        <h3>{{ post.title }}</h3>
+        <p><strong>Status:</strong> {{ post.status }}</p>
+        <p><strong>Location:</strong> {{ post.location }}</p>
+        <p><strong>Description:</strong> {{ post.description }}</p>
+        <p><strong>Posted by:</strong> {{ post.user.username }}</p>
+        <p><strong>Created:</strong> {{ post.created_at }}</p>
+
+        {% if post.image %}
+            <img src="{{ post.image.url }}" width="200">
+        {% endif %}
+    </div>
+{% empty %}
+    <p>No posts yet.</p>
+{% endfor %}
+{% endblock %}

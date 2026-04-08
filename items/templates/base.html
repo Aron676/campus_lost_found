@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Campus Lost & Found</title>
+</head>
+<body>
+    <h1>Campus Lost & Found</h1>
+
+    <nav>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+
+        {% if user.is_authenticated %}
+            | <a href="{% url 'create_post' %}">Report Item</a>
+            | <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+              </form>
+        {% else %}
+            | <a href="{% url 'login' %}">Login</a>
+            | <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+
+    <hr>
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>
