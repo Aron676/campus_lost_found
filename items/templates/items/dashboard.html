@@ -24,6 +24,16 @@
         {% if post.image %}
             <img src="{{ post.image.url }}" width="200">
         {% endif %}
+
+        {% if request.user == post.user %}
+            <form action="{% url 'delete_post' post.id %}" method="POST" style="display:inline; margin-top: 100px;">
+                {% csrf_token %}
+                <button type="submit" style="background-color: red; color: white; border: black; padding: 5px 10px; cursor: pointer;">
+                    Delete Post
+                </button>
+            </form>
+        {% endif %}
+
     </div>
 {% empty %}
     <p>No posts yet.</p>

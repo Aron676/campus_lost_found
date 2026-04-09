@@ -1,4 +1,4 @@
-#!/workspaces/campus_lost_found/campus_lost_found/venv/bin/python
+#!/workspaces/campus_lost_found/venv/bin/python
 # -*- coding: utf-8 -*-
 import re
 import sys

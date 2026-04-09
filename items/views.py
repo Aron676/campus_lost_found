@@ -1,4 +1,4 @@
-
+from django.shortcuts import render, redirect, get_object_or_404
 from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
@@ -14,7 +14,7 @@ def register_view(request):
             return redirect('dashboard')
     else:
         form = UserCreationForm()
-    return render(request, 'items/register.html', {'form': form})
+    return render(request, 'registration/register.html', {'form': form})
 
 def dashboard_view(request):
     status = request.GET.get('status')
@@ -46,3 +46,11 @@ def create_post_view(request):
         return redirect('dashboard')
 
     return render(request, 'items/create_post.html')
+
+@login_required
+def delete_post_view(request, post_id):
+    post = get_object_or_404(ItemPost, id=post_id, user=request.user)
+    if request.method == 'POST':
+        post.delete()
+        
+    return redirect('dashboard')

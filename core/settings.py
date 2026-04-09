@@ -129,3 +129,8 @@ LOGOUT_REDIRECT_URL = '/'
 STATIC_URL = "static/"
 MEDIA_URL = '/media/' #to upload pic
 MEDIA_ROOT = BASE_DIR / 'media'
+
+#Authentication Redirects
+
+LOGIN_REDIRECT_URL = 'dashboard'
+LOGOUT_REDIRECT_URL = 'login'
