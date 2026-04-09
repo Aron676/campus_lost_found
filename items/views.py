@@ -54,3 +54,9 @@ def delete_post_view(request, post_id):
         post.delete()
         
     return redirect('dashboard')
+
+def post_detail_view(request, post_id):
+
+    post = get_object_or_404(ItemPost, id=post_id)
+
+    return render(request, 'items/post_detail.html', {'post': post})

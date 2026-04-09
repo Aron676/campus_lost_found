@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <br>
+    <a href="{% url 'dashboard' %}">&larr; Back to Dashboard</a>
+    <br><br>
+
+    <h2>{{ post.title }} [{{ post.status|title }} item]</h2>
+    
+    {% if post.image %}
+        <img src="{{ post.image.url }}" width="400">
+        <br><br>
+    {% endif %}
+
+    <p><strong>Date Posted:</strong> {{ post.created_at }}</p>
+    <p><strong>Location:</strong> {{ post.location }}</p>
+    
+    <hr>
+    <p><strong>Description:</strong></p>
+    <p>{{ post.description }}</p>
+    <hr>
+
+    <p><strong>Posted by:</strong> {{ post.user.username }}</p>
+
+{% endblock %}

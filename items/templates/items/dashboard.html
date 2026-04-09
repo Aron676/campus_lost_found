@@ -14,7 +14,7 @@
 
 {% for post in posts %}
     <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
-        <h3>{{ post.title }}</h3>
+        <h3><a href="{% url 'post_detail' post.id %}">{{ post.title }}</a></h3>
         <p><strong>Status:</strong> {{ post.status }}</p>
         <p><strong>Location:</strong> {{ post.location }}</p>
         <p><strong>Description:</strong> {{ post.description }}</p>
